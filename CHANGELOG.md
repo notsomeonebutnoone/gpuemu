@@ -10,6 +10,7 @@ CLI, config and wire protocol between minor releases.
 ### Fixed
 
 - PTX interpreter: `mul.hi` and `mad.hi` return the high half of the product (they returned the low half) (#60).
+- PTX interpreter: unordered float comparisons (`setp.neu`, `equ`, `ltu`, …) and `setp.num`/`setp.nan` are implemented; they were silently evaluated as `eq`. A `setp` with no known comparison is now an `Unsupported` error, and `setp.ne` on floats is false when an operand is NaN, as in PTX (#61).
 
 ## [0.2.0] - 2026-12-24
 
